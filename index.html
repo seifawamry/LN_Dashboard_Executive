@@ -895,15 +895,15 @@
 
     const LIPTIS_PRODUCTS = [
       { name: "PEDIAMIL 1", stage: "Stage 1 Premium", sector: "Premium", vol25: 315353, vol26: 445126, ppg: 41.2, ms25: 3.1, ms26: 5.4, ms_gl: 2.28, ei: 173.66, rank: "#6 of 11", color: "#10B981" },
-      { name: "PEDIAMIL 2", stage: "Stage 2 Premium", sector: "Premium", vol25: 156922, vol26: 273514, ppg: 74.3, ms25: 2.6, ms26: 4.8, ms_gl: 2.24, ei: 185.77, rank: "#6 of 11", color: "#10B981" },
-      { name: "PEDIAGROW 3", stage: "Stage 3 Premium", sector: "Premium", vol25: 36939, vol26: 50666, ppg: 37.2, ms25: 1.5, ms26: 2.9, ms_gl: 1.48, ei: 201.17, rank: "#6 of 7", color: "#10B981" },
-      { name: "PEDIA-START 1", stage: "Stage 1 Standard", sector: "Standard", vol25: 283785, vol26: 290490, ppg: 2.4, ms25: 4.2, ms26: 3.4, ms_gl: -0.8, ei: 81, rank: "#5 of 7", color: "#10B981" },
-      { name: "PEDIA-START 2", stage: "Stage 2 Standard", sector: "Standard", vol25: 119917, vol26: 208076, ppg: 73.5, ms25: 2.6, ms26: 3.1, ms_gl: 0.47, ei: 118.2, rank: "#5 of 7", color: "#10B981" },
-      { name: "PEDIAMIL AC", stage: "AC Market", sector: "Specialty", vol25: 54369, vol26: 104008, ppg: 91.3, ms25: 3.8, ms26: 7.7, ms_gl: 3.92, ei: 202.46, rank: "#3 of 4", color: "#10B981" },
-      { name: "PEDIAMIL AR", stage: "AR Market", sector: "Specialty", vol25: 59400, vol26: 64058, ppg: 7.8, ms25: 7, ms26: 6.8, ms_gl: -0.16, ei: 97.69, rank: "#4 of 5", color: "#10B981" },
-      { name: "PEDIAMIL LF", stage: "LF Market", sector: "Specialty", vol25: 30813, vol26: 38396, ppg: 24.6, ms25: 5.7, ms26: 6.3, ms_gl: 0.64, ei: 111.15, rank: "#4 of 6", color: "#10B981" },
-      { name: "PEDIAMIL HA", stage: "HA Prevention Market", sector: "Specialty", vol25: 56110, vol26: 86830, ppg: 54.7, ms25: 5.9, ms26: 5.8, ms_gl: -0.04, ei: 99.29, rank: "#4 of 8", color: "#10B981" },
-      { name: "PEDIAMIL LBW", stage: "LBW Market", sector: "Specialty", vol25: 0, vol26: 49849, ppg: null, ms25: 0, ms26: 9.4, ms_gl: 9.42, ei: null, rank: "#3 of 6", color: "#10B981" }
+      { name: "PEDIAMIL 2", stage: "Stage 2 Premium", sector: "Premium", vol25: 156922, vol26: 273514, ppg: 74.3, ms25: 2.6, ms26: 4.8, ms_gl: 2.24, ei: 185.77, rank: "#6 of 11", color: "#059669" },
+      { name: "PEDIAGROW 3", stage: "Stage 3 Premium", sector: "Premium", vol25: 36939, vol26: 50666, ppg: 37.2, ms25: 1.5, ms26: 2.9, ms_gl: 1.48, ei: 201.17, rank: "#6 of 7", color: "#0D9488" },
+      { name: "PEDIA-START 1", stage: "Stage 1 Standard", sector: "Standard", vol25: 283785, vol26: 290490, ppg: 2.4, ms25: 4.2, ms26: 3.4, ms_gl: -0.8, ei: 81, rank: "#5 of 7", color: "#34D399" },
+      { name: "PEDIA-START 2", stage: "Stage 2 Standard", sector: "Standard", vol25: 119917, vol26: 208076, ppg: 73.5, ms25: 2.6, ms26: 3.1, ms_gl: 0.47, ei: 118.2, rank: "#5 of 7", color: "#6EE7B7" },
+      { name: "PEDIAMIL AC", stage: "AC Market", sector: "Specialty", vol25: 54369, vol26: 104008, ppg: 91.3, ms25: 3.8, ms26: 7.7, ms_gl: 3.92, ei: 202.46, rank: "#3 of 4", color: "#2DD4BF" },
+      { name: "PEDIAMIL AR", stage: "AR Market", sector: "Specialty", vol25: 59400, vol26: 64058, ppg: 7.8, ms25: 7, ms26: 6.8, ms_gl: -0.16, ei: 97.69, rank: "#4 of 5", color: "#065F46" },
+      { name: "PEDIAMIL LF", stage: "LF Market", sector: "Specialty", vol25: 30813, vol26: 38396, ppg: 24.6, ms25: 5.7, ms26: 6.3, ms_gl: 0.64, ei: 111.15, rank: "#4 of 6", color: "#047857" },
+      { name: "PEDIAMIL HA", stage: "HA Prevention Market", sector: "Specialty", vol25: 56110, vol26: 86830, ppg: 54.7, ms25: 5.9, ms26: 5.8, ms_gl: -0.04, ei: 99.29, rank: "#4 of 8", color: "#14B8A6" },
+      { name: "PEDIAMIL LBW", stage: "LBW Market", sector: "Specialty", vol25: 0, vol26: 49849, ppg: null, ms25: 0, ms26: 9.4, ms_gl: 9.42, ei: null, rank: "#3 of 6", color: "#0F766E" }
     ];
 
 
@@ -1016,7 +1016,7 @@
         const mkt26 = 36668520;
         const mktGrowth = ((mkt26 - mkt25) / mkt25) * 100;
         const lip = CORPORATE_DATA.find(c => c.isLiptis);
-        const eiValNum = ((1 + lip.ppg / 100) / (1 + mktGrowth / 100)) * 100;
+        const eiValNum = lip.ei;
         const mktDiff = mkt26 - mkt25;
         const lipDiff = lip.vol26 - lip.vol25;
 
@@ -1394,36 +1394,35 @@
         total25 = 34848696;
         total26 = 36668520;
         ppg = 5.2;
-      } else if (stageKey === 'SECTOR_PREMIUM') {
-        title = "Premium Sector Share";
-        subtitle = "Consolidated Stages 1, 2, 3";
-        ['Stage 1 Premium', 'Stage 2 Premium', 'Stage 3 Premium'].forEach(stg => {
+      } else if (stageKey === 'SECTOR_PREMIUM' || stageKey === 'SECTOR_STANDARD' || stageKey === 'SECTOR_SPECIALTY') {
+        const sectorMeta = {
+          'SECTOR_PREMIUM': { title: "Premium Sector Share", subtitle: "Consolidated Stages 1, 2, 3", stages: ['Stage 1 Premium', 'Stage 2 Premium', 'Stage 3 Premium'] },
+          'SECTOR_STANDARD': { title: "Standard Sector Share", subtitle: "Consolidated Stages 1 & 2", stages: ['Stage 1 Standard', 'Stage 2 Standard'] },
+          'SECTOR_SPECIALTY': { title: "Specialty Clinical Share", subtitle: "Consolidated AC, AR, LF, HA, LBW", stages: ['AC Market', 'AR Market', 'LF Market', 'HA Prevention Market', 'LBW Market'] }
+        }[stageKey];
+        title = sectorMeta.title;
+        subtitle = sectorMeta.subtitle;
+        sectorMeta.stages.forEach(stg => {
           displayProducts.push(...STAGE_DATA[stg].products);
           total25 += STAGE_DATA[stg].total25;
           total26 += STAGE_DATA[stg].total26;
         });
         ppg = ((total26 - total25) / total25) * 100;
-        displayProducts.sort((a, b) => b.vol26 - a.vol26);
-      } else if (stageKey === 'SECTOR_STANDARD') {
-        title = "Standard Sector Share";
-        subtitle = "Consolidated Stages 1 & 2";
-        ['Stage 1 Standard', 'Stage 2 Standard'].forEach(stg => {
-          displayProducts.push(...STAGE_DATA[stg].products);
-          total25 += STAGE_DATA[stg].total25;
-          total26 += STAGE_DATA[stg].total26;
-        });
-        ppg = ((total26 - total25) / total25) * 100;
-        displayProducts.sort((a, b) => b.vol26 - a.vol26);
-      } else if (stageKey === 'SECTOR_SPECIALTY') {
-        title = "Specialty Clinical Share";
-        subtitle = "Consolidated AC, AR, LF, HA, LBW";
-        ['AC Market', 'AR Market', 'LF Market', 'HA Prevention Market', 'LBW Market'].forEach(stg => {
-          displayProducts.push(...STAGE_DATA[stg].products);
-          total25 += STAGE_DATA[stg].total25;
-          total26 += STAGE_DATA[stg].total26;
-        });
-        ppg = ((total26 - total25) / total25) * 100;
-        displayProducts.sort((a, b) => b.vol26 - a.vol26);
+        const sectorRatio = total26 / total25;
+        displayProducts = displayProducts
+          .map(p => {
+            const ms25Raw = total25 > 0 ? (p.vol25 / total25) * 100 : 0;
+            const ms26Raw = total26 > 0 ? (p.vol26 / total26) * 100 : 0;
+            const eiSector = p.vol25 > 0 ? +(((p.vol26 / p.vol25) / sectorRatio) * 100).toFixed(2) : null;
+            return {
+              ...p,
+              ms25: +ms25Raw.toFixed(1),
+              ms26: +ms26Raw.toFixed(1),
+              ms_gl: +(ms26Raw - ms25Raw).toFixed(2),
+              ei: eiSector
+            };
+          })
+          .sort((a, b) => b.vol26 - a.vol26);
       } else {
         const stageObj = STAGE_DATA[stageKey];
         if (!stageObj) return;
@@ -1535,7 +1534,7 @@
           <td class="py-2.5 px-2.5 text-right text-slate-700 whitespace-nowrap">100.0%</td>
           <td class="py-2.5 px-2.5 text-right text-slate-900 whitespace-nowrap">100.0%</td>
           <td class="py-2.5 px-2.5 text-right text-slate-400 whitespace-nowrap">-</td>
-          <td class="py-2.5 px-2.5 text-right font-mono whitespace-nowrap">${fmtSign(total26 - total25)}</td>
+          <td class="py-2.5 px-2.5 text-right font-mono whitespace-nowrap ${(total26 - total25) >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${fmtSign(total26 - total25)}</td>
           <td class="py-2.5 px-3 text-right text-slate-500 whitespace-nowrap">-</td>
         </tr>
       `;
@@ -1682,8 +1681,8 @@
       let msGain = "";
       let msGainSub = "";
       let box3Label = "Evolution Index";
-      let box3Val = "166.9";
-      let box3Sub = "+66.9 vs benchmark";
+      let box3Val = "137.5";
+      let box3Sub = "+37.5 vs benchmark";
       let box4Label = "Competitive Rank";
       let box4Val = "#5 Overall";
       let box4Sub = "Top 5 Corporate";
@@ -1712,6 +1711,7 @@
         box4Sub = "Stages 1, 2, 3";
       } else if (scope === 'SECTOR_STANDARD') {
         filteredProducts = LIPTIS_PRODUCTS.filter(p => p.sector === "Standard");
+        bannerTag = "📊 Below Sector Pace (EI 91.7)";
         bannerTitle = "Liptis Standard Portfolio (Pedia-Start): +23.5% Growth";
         bannerDesc = "Pedia-Start 1 and Pedia-Start 2 reached 498,566 tins in 2026 (up from 403,702), capturing 3.2% of the Standard sector with an Evolution Index of 91.7.";
         absGain = "+94,864";
@@ -1817,7 +1817,7 @@
           health: "Strong Clinical Growth (+18.1%)",
           liptisPerf: "Liptis Specialty portfolio surged +71.0% (jumping from 200,692 to 343,141 tins, +142,449 tins gained), expanding sector market share from 4.8% to 7.0% (+2.16% gain, EI: 144.8). Led by Pediamil AC (+91.3%, 104,008 tins), Pediamil HA (+54.7%, 86,830 tins), and debut Pediamil LBW (49,849 tins, #3 rank).",
           velocity: "Robust Clinical Surge (EI: 144.8)",
-          competitor: "NUTRICIA Bebelac/Aptamil drove strong gains across HA Prevention (+488k tins), LF (+92k tins), and LBW (+109k tins). HERO BABY Digest gained +204k tins in AC. NESTLE Nan Comfort dropped -40.4% (-334k tins) and Swisslac declined across AR & LF.",
+          competitor: "NUTRICIA Bebelac/Aptamil drove strong gains across HA Prevention (+492k tins), LF (+92k tins), and LBW (+109k tins). HERO BABY Digest gained +204k tins in AC. NESTLE Nan Comfort dropped -40.4% (-334k tins) and Swisslac declined across AR & LF.",
           donor: "Nestle Nan Comfort & Swisslac (-373k tins lost)"
         },
         'Stage 1 Premium': {
@@ -2036,6 +2036,37 @@
         `;
       }).join('');
 
+      // Compute scope-level share & EI summary for Liptis table footer
+      let footerMs25 = '-', footerMs26 = '-', footerMsGl = '-', footerMsGlPos = true, footerEi = '-';
+      if (currentScope === 'ALL_MARKET') {
+        const lipCorp = CORPORATE_DATA.find(c => c.isLiptis);
+        if (lipCorp) {
+          footerMs25 = `${lipCorp.ms25}%`;
+          footerMs26 = `${lipCorp.ms26}%`;
+          footerMsGlPos = lipCorp.ms_gl >= 0;
+          footerMsGl = `${lipCorp.ms_gl > 0 ? '+' : ''}${lipCorp.ms_gl.toFixed(2)}%`;
+          footerEi = lipCorp.ei.toFixed(2);
+        }
+      } else if (currentScope === 'SECTOR_PREMIUM' || currentScope === 'SECTOR_STANDARD' || currentScope === 'SECTOR_SPECIALTY') {
+        const sectorStagesMap = {
+          'SECTOR_PREMIUM': ['Stage 1 Premium', 'Stage 2 Premium', 'Stage 3 Premium'],
+          'SECTOR_STANDARD': ['Stage 1 Standard', 'Stage 2 Standard'],
+          'SECTOR_SPECIALTY': ['AC Market', 'AR Market', 'LF Market', 'HA Prevention Market', 'LBW Market']
+        };
+        const stgList = sectorStagesMap[currentScope];
+        const mkt25 = stgList.reduce((acc, s) => acc + STAGE_DATA[s].total25, 0);
+        const mkt26 = stgList.reduce((acc, s) => acc + STAGE_DATA[s].total26, 0);
+        const ms25Raw = mkt25 > 0 ? (total25 / mkt25) * 100 : 0;
+        const ms26Raw = mkt26 > 0 ? (total26 / mkt26) * 100 : 0;
+        const msGlNum = +(ms26Raw - ms25Raw).toFixed(2);
+        const eiNum = total25 > 0 ? +(((total26 / total25) / (mkt26 / mkt25)) * 100).toFixed(2) : null;
+        footerMs25 = `${ms25Raw.toFixed(1)}%`;
+        footerMs26 = `${ms26Raw.toFixed(1)}%`;
+        footerMsGlPos = msGlNum >= 0;
+        footerMsGl = `${msGlNum > 0 ? '+' : ''}${msGlNum.toFixed(2)}%`;
+        footerEi = eiNum ? eiNum.toFixed(2) : '-';
+      }
+
       // 3. Liptis Table
       const tbody = document.getElementById('liptis-table-body');
       tbody.innerHTML = prods.map(p => {
@@ -2078,10 +2109,10 @@
           <td class="py-2.5 px-2.5 text-right font-mono text-emerald-900 whitespace-nowrap">${fmt(total25)}</td>
           <td class="py-2.5 px-2.5 text-right font-mono text-emerald-950 whitespace-nowrap">${fmt(total26)}</td>
           <td class="py-2.5 px-2.5 text-right text-emerald-700 whitespace-nowrap">${total25 > 0 ? fmtPct(((total26-total25)/total25)*100) : '+100%'}</td>
-          <td class="py-2.5 px-2.5 text-right text-emerald-900 whitespace-nowrap">-</td>
-          <td class="py-2.5 px-2.5 text-right text-emerald-950 whitespace-nowrap">-</td>
-          <td class="py-2.5 px-2.5 text-right text-emerald-700 whitespace-nowrap">${fmtSign(total26 - total25)}</td>
-          <td class="py-2.5 px-2.5 text-right text-emerald-800 font-mono whitespace-nowrap">-</td>
+          <td class="py-2.5 px-2.5 text-right text-emerald-900 whitespace-nowrap">${footerMs25}</td>
+          <td class="py-2.5 px-2.5 text-right text-emerald-950 whitespace-nowrap">${footerMs26}</td>
+          <td class="py-2.5 px-2.5 text-right ${footerMsGl === '-' ? 'text-emerald-700' : (footerMsGlPos ? 'text-emerald-700' : 'text-rose-600')} whitespace-nowrap">${footerMsGl}</td>
+          <td class="py-2.5 px-2.5 text-right text-emerald-800 font-mono whitespace-nowrap">${footerEi}</td>
           <td class="py-2.5 px-3 text-center text-emerald-900 whitespace-nowrap">Liptis Portfolio</td>
         </tr>
       `;
